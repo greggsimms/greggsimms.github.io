@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gregg (Greggory) Simms | Product & Technical Program Leader</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-border: #e9ecef;
+      --text: #1a1d20;
+      --text-muted: #5c636a;
+      --primary: #0056b3;
+      --primary-hover: #004085;
+      --tag-bg: #e7f1ff;
+      --tag-text: #004085;
+      --accent-border: #0d6efd;
+      --radius: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121416;
+        --surface: #1e2226;
+        --surface-border: #2d3238;
+        --text: #e9ecef;
+        --text-muted: #adb5bd;
+        --primary: #4dabf7;
+        --primary-hover: #74c0fc;
+        --tag-bg: #1c2d42;
+        --tag-text: #a5d8ff;
+        --accent-border: #4dabf7;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2.5rem 1rem;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .hero-name {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-title {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .location-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .positioning-statement {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      line-height: 1.65;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--surface-border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+    }
+
+    /* Case Studies Cards */
+    .case-studies {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .card-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .case-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .case-block {
+      background-color: var(--bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+
+    .case-block.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .block-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .block-content {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* How I Work */
+    .work-box {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .work-box p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .work-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Experience Snapshot */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .timeline-item {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (min-width: 580px) {
+      .timeline-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+    }
+
+    .role-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .company-name {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .timeline-date {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .role-desc {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    /* Education & Credentials */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 580px) {
+      .credentials-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cred-card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .cred-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .cred-body {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .cred-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--surface-border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header / Hero -->
+    <header>
+      <h1 class="hero-name">Gregg (Greggory) Simms</h1>
+      <div class="hero-title">Product Manager & Technical Program Leader</div>
+      <div class="location-text">Portland, OR (Remote / US)</div>
+      
+      <div class="badge-group">
+        <span class="badge">CSPO</span>
+        <span class="badge">PSPO I</span>
+        <span class="badge">B2B SaaS Platforms</span>
+        <span class="badge">IoT Operations</span>
+        <span class="badge">AI-Assisted Prototyping</span>
+      </div>
+
+      <p class="positioning-statement">
+        Product leader with 9 years of experience translating complex business and operational workflows into scalable B2B SaaS data platforms, IoT smart-building tools, and enterprise cloud solutions. Proven track record of modernizing legacy infrastructure, leveraging GenAI developer tools (Cursor, Copilot) for rapid visual specs, enforcing strict HIPAA/PII data governance, and leading cross-functional engineering teams from discovery to launch.
+      </p>
+
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/greggsimms/" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+        <a href="mailto:gregg.simms@gmail.com" class="btn btn-outline">Email</a>
+        <a href="./resume.pdf" target="_blank" class="btn btn-outline">View Resume (PDF)</a>
+      </div>
+    </header>
+
+    <!-- Selected Case Studies -->
+    <section>
+      <h2>Selected Case Studies</h2>
+      <div class="case-studies">
+
+        <!-- Case Study 1: IQVIA Digital -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">IQVIA Digital — Data Platform Consolidation & AI Prototyping</h3>
+            <div class="card-meta">Product Owner – Email License & Deployment Services | Jan 2025 – Nov 2026</div>
+          </div>
+          <div class="case-grid">
+            <div class="case-block">
+              <div class="block-label">Context</div>
+              <div class="block-content">Managed enterprise SaaS data platforms handling complex email license generation, pre-sales audience counts, and Healthcare Professional (HCP) data workflows.</div>
+            </div>
+            <div class="case-block">
+              <div class="block-label">Bottleneck</div>
+              <div class="block-content">Fragmented legacy architecture across 5 systems caused data discrepancies, manual 1-hour QC per license (7–10 day delivery SLAs), 3-day pre-sales count turnaround, and multi-week custom client request backlogs.</div>
+            </div>
+            <div class="case-block full-width">
+              <div class="block-label">Approach</div>
+              <div class="block-content">Defined requirements for a unified self-service platform consolidating 5 legacy systems into 1. Prototyped interactive reporting dashboards and visual specs using AI tools (Cursor and Copilot), cutting database development from 4 sprints to 2. Enforced 100% HIPAA compliance and restricted internal data governance over HCP PII.</div>
+            </div>
+            <div class="case-block full-width">
+              <div class="block-label">Outcome</div>
+              <div class="block-content">Reduced standard delivery SLAs from 7–10 days to &lt;1 day (license generation/QC reduced to minutes in testing), compressed pre-sales count turnaround from 3 days to minutes/on-demand, and cut custom client audience requests from weeks to 1 day.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2: NV5 Geospatial -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">NV5 Geospatial — B2B SaaS Re-Platforming & Offline Field Sync</h3>
+            <div class="card-meta">Product Manager & Business Analyst | Aug 2019 – Apr 2024</div>
+          </div>
+          <div class="case-grid">
+            <div class="case-block">
+              <div class="block-label">Context</div>
+              <div class="block-content">Owned client-facing B2B SaaS geospatial asset management and data review platforms serving major utility and enterprise clients.</div>
+            </div>
+            <div class="case-block">
+              <div class="block-label">Bottleneck</div>
+              <div class="block-content">Multi-week setup lead times for new client data projects, high user onboarding friction (1-hour training requirements), weekly client project status concerns, and field technicians unable to view asset status offline.</div>
+            </div>
+            <div class="case-block full-width">
+              <div class="block-label">Approach</div>
+              <div class="block-content">Re-platformed the geospatial data review product with streamlined UX and redesigned the client status dashboard alongside UX and engineering leads. As Business Analyst, configured an automated SQL database sync connecting client ESRI Utility Networks with MS SQL for 2M+ grid assets (~30 subcomponents each).</div>
+            </div>
+            <div class="case-block full-width">
+              <div class="block-label">Outcome</div>
+              <div class="block-content">Slashed project stand-up times from weeks to 1 day, reduced user training from 1 hour to 15 minutes, eliminated weekly client status concerns entirely, and enabled field technicians to view and update grid asset status without active internet service.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 3: IOTAS -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">IOTAS (Acquired by ADT) — Smart-Building Field Provisioning & Ops</h3>
+            <div class="card-meta">Product Operations Lead | Oct 2015 – May 2019</div>
+          </div>
+          <div class="case-grid">
+            <div class="case-block">
+              <div class="block-label">Context</div>
+              <div class="block-content">Led technical operations for an enterprise IoT smart building platform integrating connected hardware, mobile apps, and property management dashboards.</div>
+            </div>
+            <div class="case-block">
+              <div class="block-label">Bottleneck</div>
+              <div class="block-content">High manual setup overhead for field technicians installing and commissioning IoT devices in multi-family residential apartments (1 hour setup time per apartment).</div>
+            </div>
+            <div class="case-block full-width">
+              <div class="block-label">Approach</div>
+              <div class="block-content">Authored PRDs and field-tested, alongside an engineer, a dedicated mobile app for field provisioning devices. Served as primary technical liaison between field ops and engineering for incident triage, monitored platform health using Datadog, and vetted hardware suppliers to expand smart device offerings.</div>
+            </div>
+            <div class="case-block full-width">
+              <div class="block-label">Outcome</div>
+              <div class="block-content">Reduced field provisioning setup time for new apartments from 1 hour to 15 minutes (75% reduction), streamlined multi-stakeholder operational triage, and supported platform expansion leading to acquisition by ADT.</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- How I Work -->
+    <section>
+      <h2>How I Work / AI Prototyping</h2>
+      <div class="work-box">
+        <p>
+          <strong>AI as a Force Multiplier:</strong> I utilize Generative AI developer tools (Cursor, Copilot) in product discovery to rapidly translate complex business requirements into functional visual prototypes and interactive dashboard specifications for developers. This bridges the gap between GTM feedback and engineering architecture, dramatically accelerating datastore development schedules.
+        </p>
+        <p>
+          <strong>Data & Execution Rigor:</strong> AI speed is paired with rigorous product management fundamentals—writing clear PRDs and user stories in Jira/Confluence, validating data pipelines with practical SQL, upholding strict data privacy (HIPAA/PII), and partnering closely with cross-functional leads across Engineering, Operations, Data Science, and Sales.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience Snapshot -->
+    <section>
+      <h2>Experience Snapshot</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="role-title">Product Owner – Email License & Deployment Services</div>
+            <div class="timeline-date">Jan 2025 – Nov 2026</div>
+          </div>
+          <div class="company-name">IQVIA Digital | Portland, OR</div>
+          <div class="role-desc">Led product management, backlog prioritization, and AI-assisted workflow prototyping for enterprise SaaS data platforms, achieving major SLA reductions and legacy consolidation.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="role-title">Product Manager</div>
+            <div class="timeline-date">Jun 2021 – Apr 2024</div>
+          </div>
+          <div class="company-name">NV5 Geospatial | Portland, OR</div>
+          <div class="role-desc">Owned product strategy, UX redesigns, and analytics dashboarding for two client-facing SaaS geospatial platforms; developed pricing models and GTM enablement materials.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="role-title">Business Analyst (Contract via VanderHouwen)</div>
+            <div class="timeline-date">Aug 2019 – Jun 2021</div>
+          </div>
+          <div class="company-name">NV5 Geospatial | Portland, OR</div>
+          <div class="role-desc">Managed technical requirements, QA defect triage, and automated MS SQL database pipeline syncs covering 2M+ grid assets across ESRI Utility Networks.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="role-title">Product Operations Lead</div>
+            <div class="timeline-date">Oct 2015 – May 2019</div>
+          </div>
+          <div class="company-name">IOTAS (Acquired by ADT) | Portland, OR</div>
+          <div class="role-desc">Managed technical operations, mobile provisioning PRDs, Datadog system health monitoring, and hardware partner integrations for an IoT smart apartment platform.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div class="role-title">Product Manager / Project Management Consultant</div>
+            <div class="timeline-date">Sep 2008 – Sep 2014</div>
+          </div>
+          <div class="company-name">Realization | San Jose, CA</div>
+          <div class="role-desc">Led enterprise implementations and software development for project management platforms, managing client workflow audits, roadmaps, and cross-functional engineering delivery.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Education & Credentials -->
+    <section>
+      <h2>Education & Credentials</h2>
+      <div class="credentials-grid">
+        <div class="cred-card">
+          <div class="cred-title">Education</div>
+          <div class="cred-body">California Polytechnic State University (Cal Poly)</div>
+          <div class="cred-sub">Bachelor of Science (B.S.), Industrial Engineering | San Luis Obispo, CA</div>
+        </div>
+        <div class="cred-card">
+          <div class="cred-title">Certifications</div>
+          <div class="cred-body">CSPO &amp; PSPO I Certified</div>
+          <div class="cred-sub">Certified Scrum Product Owner (Scrum Alliance) | Professional Scrum Product Owner I (Scrum.org) | PMC Level 1 (Pragmatic Institute)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>Gregg (Greggory) Simms &bull; Portland, OR &bull; <a href="mailto:gregg.simms@gmail.com">gregg.simms@gmail.com</a> &bull; +1 408-859-0688</p>
+      <p style="margin-top: 0.5rem; font-size: 0.82rem;">&copy; 2026 Greggory Simms. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
